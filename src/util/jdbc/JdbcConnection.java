@@ -11,7 +11,7 @@ import java.sql.SQLException;
  *
  * Modifications:
  *   04/20/2024 - jhui    - Created
- *   05/2025    - rskhurana - Updated credentials for HRMS schema
+ *   05/2026    - rskhurana - Updated credentials for HRMS schema
  */
 public class JdbcConnection {
     static Connection _myConnection;
