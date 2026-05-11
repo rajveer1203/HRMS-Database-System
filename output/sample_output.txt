@@ -1,0 +1,263 @@
+================================================================================
+HRMS Milestone 4 - Sample Program Output
+Author: Rajveer Singh Khurana
+================================================================================
+
+--------------------------------------------------------------------------------
+OUTPUT 1: test.Employee
+--------------------------------------------------------------------------------
+
+=== HRMS Milestone 4 - Employee Test ===
+
+Connected to HRMS database.
+--- TEST 1: getAll() ---
+Total employees: 5
+
+hr.dao.EmployeeDto
+
+	employeeId: 1
+	firstName: Alice
+	lastName: Smith
+	email: alice.smith@hrms.com
+	phone: 415-555-0101
+	hireDate: 2020-03-15
+	employmentStatus: Active
+	managerId: 0
+	departmentId: 1
+	jobRoleId: 3
+	locationId: 1
+
+
+hr.dao.EmployeeDto
+
+	employeeId: 2
+	firstName: Bob
+	lastName: Johnson
+	email: bob.johnson@hrms.com
+	phone: 415-555-0102
+	hireDate: 2019-07-01
+	employmentStatus: Active
+	managerId: 1
+	departmentId: 2
+	jobRoleId: 1
+	locationId: 2
+
+
+--- TEST 2: get(1) ---
+
+{
+	"hr.dao.EmployeeDto": {
+		"employeeId": "1",
+		"firstName": "Alice",
+		"lastName": "Smith",
+		"email": "alice.smith@hrms.com",
+		"phone": "415-555-0101",
+		"hireDate": "2020-03-15",
+		"employmentStatus": "Active",
+		"managerId": "0",
+		"departmentId": "1",
+		"jobRoleId": "3",
+		"locationId": "1"
+	}
+}
+
+--- TEST 3: getRow("LastName", "Smith") ---
+
+hr.dao.EmployeeDto
+
+	employeeId: 1
+	firstName: Alice
+	lastName: Smith
+	email: alice.smith@hrms.com
+	phone: 415-555-0101
+	hireDate: 2020-03-15
+	employmentStatus: Active
+	managerId: 0
+	departmentId: 1
+	jobRoleId: 3
+	locationId: 1
+
+
+--- TEST 4: getRows("DepartmentID", 1) ---
+Employees in department 1: 3
+
+hr.dao.EmployeeDto
+
+	employeeId: 1
+	firstName: Alice
+	lastName: Smith
+	email: alice.smith@hrms.com
+	phone: 415-555-0101
+	hireDate: 2020-03-15
+	employmentStatus: Active
+	managerId: 0
+	departmentId: 1
+	jobRoleId: 3
+	locationId: 1
+
+
+--- TEST 5: save() ---
+Employee saved: Jane Doe
+Save complete.
+
+--- TEST 6: update() ---
+Employee updated: id=1
+Update complete. Verifying...
+
+hr.dao.EmployeeDto
+
+	employeeId: 1
+	firstName: Alice
+	lastName: Smith
+	email: alice.smith@hrms.com
+	phone: 415-555-0101
+	hireDate: 2020-03-15
+	employmentStatus: On Leave
+	managerId: 0
+	departmentId: 1
+	jobRoleId: 3
+	locationId: 1
+
+
+--- TEST 7: delete() ---
+Deleting employee id=6
+Employee deleted: id=6
+Delete complete.
+
+=== Employee Test Complete ===
+
+
+--------------------------------------------------------------------------------
+OUTPUT 2: test.Department
+--------------------------------------------------------------------------------
+
+=== HRMS Milestone 4 - Department Test ===
+
+Connected to HRMS database.
+--- TEST 1: getAll() ---
+Total departments: 3
+
+hr.dao.DepartmentDto
+
+	departmentId: 1
+	departmentName: Engineering
+	locationId: 1
+
+
+hr.dao.DepartmentDto
+
+	departmentId: 2
+	departmentName: Human Resources
+	locationId: 2
+
+
+hr.dao.DepartmentDto
+
+	departmentId: 3
+	departmentName: Analytics
+	locationId: 3
+
+
+--- TEST 2: get(1) ---
+
+{
+	"hr.dao.DepartmentDto": {
+		"departmentId": "1",
+		"departmentName": "Engineering",
+		"locationId": "1"
+	}
+}
+
+--- TEST 3: getRow("DepartmentName", "Engineering") ---
+
+hr.dao.DepartmentDto
+
+	departmentId: 1
+	departmentName: Engineering
+	locationId: 1
+
+
+--- TEST 4: getRows("LocationID", 1) ---
+Departments at location 1: 1
+
+hr.dao.DepartmentDto
+
+	departmentId: 1
+	departmentName: Engineering
+	locationId: 1
+
+
+--- TEST 5: save() ---
+Department saved: Data Science
+Save complete.
+
+--- TEST 6: update() ---
+Department updated: id=1
+Update complete. Verifying...
+
+hr.dao.DepartmentDto
+
+	departmentId: 1
+	departmentName: Engineering & Operations
+	locationId: 1
+
+
+--- TEST 7: delete() ---
+Deleting department id=4
+Department deleted: id=4
+Delete complete.
+
+=== Department Test Complete ===
+
+
+--------------------------------------------------------------------------------
+OUTPUT 3: test.HrmsJoinQueries
+--------------------------------------------------------------------------------
+
+=== HRMS Milestone 4 - JOIN Queries ===
+
+Connected to HRMS database.
+
+--- JOIN Query 1: Employee -> Department -> Location ---
+Actor Action: HR Manager reviews employee department and office location assignments.
+
+SQL:
+  SELECT e.EmployeeID, e.FirstName, e.LastName, e.EmploymentStatus,
+         d.DepartmentName, l.City, l.State, l.Country
+  FROM   Employee e
+  JOIN   Department d ON e.DepartmentID = d.DepartmentID
+  JOIN   Location   l ON e.LocationID   = l.LocationID
+  ORDER  BY d.DepartmentName, e.LastName;
+
+ID    First           Last            Status       Department             City               ST    Country
+---------------------------------------------------------------------------------------------------------
+3     Carol           Williams        Active       Engineering            San Francisco      CA    USA
+1     Alice           Smith           On Leave     Engineering            San Francisco      CA    USA
+5     Eva             Martinez        Active       Engineering            San Francisco      CA    USA
+4     David           Brown           Active       Analytics              Berkeley           CA    USA
+2     Bob             Johnson         Active       Human Resources        Oakland            CA    USA
+
+
+--- JOIN Query 2: Employee -> JobRole ---
+Actor Action: HR Manager reviews job title and salary grade for each employee.
+
+SQL:
+  SELECT e.EmployeeID, e.FirstName, e.LastName, e.HireDate, e.EmploymentStatus,
+         j.JobTitle, j.SalaryGrade
+  FROM   Employee e
+  JOIN   JobRole  j ON e.JobRoleID = j.JobRoleID
+  ORDER  BY j.JobTitle, e.LastName;
+
+ID    First           Last            HireDate     Status       JobTitle                     SalaryGrade
+---------------------------------------------------------------------------------------------------------
+4     David           Brown           2022-06-20   Active       Data Analyst                 G3
+2     Bob             Johnson         2019-07-01   Active       HR Specialist                G2
+3     Carol           Williams        2021-01-10   Active       Project Manager              G4
+1     Alice           Smith           2020-03-15   On Leave     Software Engineer            G3
+5     Eva             Martinez        2023-09-05   Active       Software Engineer            G3
+
+=== JOIN Query Tests Complete ===
+
+================================================================================
+END OF OUTPUT
+================================================================================
